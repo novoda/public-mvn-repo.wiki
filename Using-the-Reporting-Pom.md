@@ -55,7 +55,7 @@ Select Build when a change is pushed to GitHub
 ### 6. Build
 
 * Choose Invoke top-level Maven Targets. 
-* In Maven Version select MVN3 and in Goals type: _clean install_
+* * In Maven Version select MVN3 and in Goals type: _clean install_
 * Select Add build step, select Execute shell 
 
 ```
