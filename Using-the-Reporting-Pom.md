@@ -1,7 +1,11 @@
+# Contents
+1. Required Pom Changes for Existing Projects
+1. Setup new Jenkins Job
+1. Changes to Pom if you are not extending Novoda.Reporting.pom
 <pre>
-CONTENTS
 
-Required Pom Changes for Existing Projects
+
+
 
 Setup new Jenkins Job
 
