@@ -1,53 +1,92 @@
 # Contents
 1. Required Pom Changes for Existing Projects
-1. Setup new Jenkins Job
-1. Changes to Pom if you are not extending Novoda.Reporting.pom
-<pre>
-
-
-
-
-Setup new Jenkins Job
-
-Changes to Pom if you are not extending Novoda.Reporting.pom
-
+2. Setup new Jenkins Job
+3. Changes to Pom if you are not extending Novoda.Reporting.pom
 
 Unfortunately you cannot simply transfer an existing Jenkins Maven build to a free-style build. 
-You have to create new build.
+You have to create new build. See [SQLite Provider](https://github.com/novoda/SQLiteProvider) for a worked example.
 
-Required changes for existing projects
-	see https://github.com/novoda/SQLiteProvider for a worked example
+## Required Pom Changes for Existing Projects
 
-Parent pom.xml
+* Change your parent to be the Novoda reporting pom
 
-Change your parent to be the Novoda reporting pom
+```
 <parent>
-    		<groupId>com.novoda</groupId>
-    		<artifactId>reporting</artifactId>
-    		<version>1.0.0</version>
-  	</parent>
+<groupId>com.novoda</groupId>
+<artifactId>reporting</artifactId>
+<version>1.0.0</version>
+</parent>
+```
 
-Add this property if your package doesn’t start ‘com.novoda’ (req: FindBugs)
+* Add this property if your package doesn’t start ‘com.novoda’ (req: FindBugs)
+
+```
 <properties>
-    		<reporting.package.analyze>com.client.package.*</reporting.package.analyze>
-	</properties>
+<reporting.package.analyze>com.client.package.*</reporting.package.analyze>
+</properties>
+```
 
-Create the folder /team-props/ and add these properties files lint.xml, findbugs-exclude.xml, checkstyle.xml
-Found at:
-https://github.com/novoda/base/tree/master/continuous-integration/exclude/team-props
+* Create the folder _/team-props/_ and add these properties files _lint.xml_, _findbugs-exclude.xml_, _checkstyle.xml_
 
+Example can be found at [Team Props Example](https://github.com/novoda/base/tree/master/continuous-integration/exclude/team-props )
 
-
-Setup new Jenkins job
-	see http://ci.novoda.com/job/SQLiteProvider/ for worked example
+## Setup new Jenkins job
 
-Create free-style project with project name 
-if project has more than one build indicate difference such as PROJECT_NAME - BRANCH_NAME
-You should add Description especially for open source projects
-Discard Old Builds 
+See [SQLite Provider](http://ci.novoda.com/job/SQLiteProvider/) for worked example
+
+### 1. Create free-style project with project name 
+
+If your project has more than one build indicate difference such as PROJECT_NAME - BRANCH_NAME
+
+### 2. Add **Description** especially for open source projects
+### 3. Discard Old Builds 
+
 Max number of builds to 50 (it is nice to have history but space is precious)
-Source Code Management 
-Git
+
+### 4. Source Code Management (Git):
+
+* Provide project Repository URL example git@github.com:novoda/P2D2.git 
+* Click on Advanced button and in Branch Specifier enter name of branch, usually master (you can leave this field empty and by default on each Jenkins will try to run whole setup, however be aware if you break something in your personal branch everybody will know about it including clients if they have access to build which will be confusing for them as most of them are non-technical)
+
+### 5. Build Triggers 
+
+Select Build when a change is pushed to GitHub
+
+### 6. Build
+
+* Select Add build step, select Execute shell 
+
+```
+mvn cobertura:cobertura;
+mvn findbugs:findbugs;
+mvn pmd:pmd;
+mvn test;
+mvn checkstyle:checkstyle;
+mvn findbugs:findbugs;
+lint --config team-props/lint.xml --xml lint-results.xml .;
+```
+
+### 7. Post-build Actions
+
+* Publish Android Lint results with Lint files _**/lint-results.xml_
+* Publish Checkstyle analysis results with Checkstyle results _**/checkstyle-result.xml_
+* Publish FindBugs analytics results with FindBugs results _**/findbugsXml.xml_
+* Publish PMD analysis results with PMD results _**/pmd.xml_
+* Publish Cobertura Coverage Reports with _**/target/site/cobertura/coverage.xml_
+* Sonar no extra settings required
+* Continuous Integration game
+* Incase there are JUnit reports in app Publish JUnit test result report with _app/target/surefire-reports/*.xml_
+* E-mail Notification enter team@novoda.com and check 
+
+* * Send e-mail for every unstable build
+* * Send separate e-mails to individuals who broke the build
+
+iame. If project has more than one build indicate difference such as PROJECT_NAME - BRANC_NAME.
+1. 1. You should add Description especially for open source projects
+1. 1. D
+iscard Old Builds Max number of builds to 50 (it is nice to have history but space is precious)
+1. 1. Source Code Management 
+1. 1. Git
 provide project Repository URL example git@github.com:novoda/P2D2.git 
 click on Advanced button and in Branch Specifier enter name of branch, usually master (you can leave this field empty and by default on each Jenkins will try to run whole setup, however be aware if you break something in your personal branch everybody will know about it including clients if they have access to build which will be confusing for them as most of them are non-technical)
 Build Triggers 
