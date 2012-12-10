@@ -54,15 +54,14 @@ choose Invoke top-level Maven Targets.
 In Maven Version select MVN3 and in Goals type: 
 clean install
 Select Add build step, select Execute shell 
-cd core;
+
 mvn cobertura:cobertura;
 mvn findbugs:findbugs;
-cd ../app;
 mvn pmd:pmd;
 mvn test;
 mvn checkstyle:checkstyle;
 mvn findbugs:findbugs;
-lint --xml lint-results.xml .;
+lint --config team-props/lint.xml --xml lint-results.xml .;
 
 Post-build Actions
 Publish Android Lint results with Lint files **/lint-results.xml
