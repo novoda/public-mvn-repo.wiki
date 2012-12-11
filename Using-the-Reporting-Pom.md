@@ -129,7 +129,7 @@ See [Reporting](https://github.com/novoda/public-mvn-repo/tree/master/poms/repor
 
 3. Add Checkstyle
 ```
-<reporting>
+<build>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -140,7 +140,7 @@ See [Reporting](https://github.com/novoda/public-mvn-repo/tree/master/poms/repor
         </configuration>
       </plugin>
     </plugins>
-</reporting>
+</build>
 ```
 
 4. Add FindBugs
