@@ -14,7 +14,7 @@ You have to create new build. See [SQLite Provider](https://github.com/novoda/SQ
 <parent>
 <groupId>com.novoda</groupId>
 <artifactId>reporting</artifactId>
-<version>1.0.0</version>
+<version>1.1.0</version>
 </parent>
 ```
 
