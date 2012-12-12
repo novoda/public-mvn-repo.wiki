@@ -75,8 +75,8 @@ lint --config team-props/lint.xml --xml lint-results.xml .;
 * Publish FindBugs analytics results with FindBugs results _**/findbugsXml.xml_
 * Publish PMD analysis results with PMD results _**/pmd.xml_
 * Publish Cobertura Coverage Reports with _**/target/site/cobertura/coverage.xml_
-* Sonar no extra settings required
-* Continuous Integration game
+* Add Sonar no extra settings required
+* Add the Continuous Integration game
 * Incase there are JUnit reports in app Publish JUnit test result report with _app/target/surefire-reports/*.xml_
 * E-mail Notification enter team@novoda.com and check 
 
