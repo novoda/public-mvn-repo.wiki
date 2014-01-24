@@ -62,8 +62,8 @@ Manually deploy a jar in the repo
 	 -DgeneratePom=false
 	</code></pre>
 
-        java doc example
-        <pre><code>	
+       java doc example
+       <pre><code>	
         mvn deploy:deploy-file \
          -DgroupId=com.novoda \
          -DartifactId=notils \
@@ -72,7 +72,7 @@ Manually deploy a jar in the repo
          -Dpackaging=jar \
          -Durl=file://path/to/local/cloned/repo/public-mvn-repo/releases/ \
          -Dclassifier=javadoc
-         </code></pre>
+       </code></pre>
 
 	pom example 
 	<pre><code>
