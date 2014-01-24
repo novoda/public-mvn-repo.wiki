@@ -57,11 +57,23 @@ Manually deploy a jar in the repo
 	 -DartifactId=sexp 
 	 -Dversion=1.0.0-SNAPSHOT 
 	 -Dpackaging=java-source 
-	 -Dfile=path/to/file/jar_name-1.0.0-javadoc.jar 
+	 -Dfile=path/to/file/jar_name-1.0.0-sources.jar 
 	 -Durl=file://path/to/local/cloned/repo/public-mvn-repo/releases/ 
 	 -DgeneratePom=false
 	</code></pre>
-	
+
+        java doc example
+        <pre><code>	
+        mvn deploy:deploy-file \
+         -DgroupId=com.novoda \
+         -DartifactId=notils \
+         -Dversion=2.2.0 \
+         -Dfile=path/to/file/jar_name-2.2.0-javadoc.jar \
+         -Dpackaging=jar \
+         -Durl=file://path/to/local/cloned/repo/public-mvn-repo/releases/ \
+         -Dclassifier=javadoc
+         </code></pre>
+
 	pom example 
 	<pre><code>
 	 mvn deploy:deploy-file 
