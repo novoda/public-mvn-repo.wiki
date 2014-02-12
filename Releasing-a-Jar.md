@@ -6,12 +6,12 @@ Ensure that your ``/target`` contains the output jar. If it doesn't, run ``mvn c
 
 
 	mvn deploy:deploy-file 
-	-Dfile=/home/adam/dev/novoda/notils/java/target/java-1.0-SNAPSHOT.jar 
-	-DpomFile=/home/adam/dev/novoda/notils/java/pom.xml 
-	-DgroupId=com.novoda.notils 
-	-DartifactId=java 
-	-Dversion=1.0 
-	-Dpackaging=jar 
+	-Dfile=/home/adam/dev/novoda/notils/java/target/java-1.0-SNAPSHOT.jar \
+	-DpomFile=/home/adam/dev/novoda/notils/java/pom.xml \
+	-DgroupId=com.novoda.notils \
+	-DartifactId=java \
+	-Dversion=1.0 \
+	-Dpackaging=jar \
 	-Durl=file:///home/adam/public-mvn-repo/releases/ 
 	
 ======================================
@@ -30,35 +30,35 @@ Manually deploy a jar in the repo
 2. run the command
 
 	<pre><code>
-	 mvn deploy:deploy-file 
-	 -DgroupId=com.your.group.id 
-	 -DartifactId=your-artifact-id 
-	 -Dversion=1.0.0.0 
-	 -Dpackaging=jar 
-	 -Dfile=path/to/file/jar_name.jar 
+	 mvn deploy:deploy-file \
+	 -DgroupId=com.your.group.id \
+	 -DartifactId=your-artifact-id \
+	 -Dversion=1.0.0.0 \
+	 -Dpackaging=jar \
+	 -Dfile=path/to/file/jar_name.jar \
 	 -Durl=file://path/to/local/cloned/repo/public-mvn-repo/releases/
 	</code></pre>
 	
 	jar example
 	<pre><code>
-	  mvn deploy:deploy-file 
-	  -DgroupId=com.omniture 
-	  -DartifactId=omniture 
-	  -Dversion=1.0.0 
-	  -Dpackaging=jar 
-	  -Dfile=omniture_app_measurement.jar 
+	  mvn deploy:deploy-file \
+	  -DgroupId=com.omniture \
+	  -DartifactId=omniture \
+	  -Dversion=1.0.0 \
+	  -Dpackaging=jar \
+	  -Dfile=omniture_app_measurement.jar \
 	  -Durl=file:////Users/Blundell/Developer/git_repo/public-mvn-repo/releases/
 	</code></pre>
 	
 	jar source example
 	<pre><code>
-	 mvn deploy:deploy-file 
-	 -DgroupId=com.novoda 
-	 -DartifactId=sexp 
-	 -Dversion=1.0.0-SNAPSHOT 
-	 -Dpackaging=java-source 
-	 -Dfile=path/to/file/jar_name-1.0.0-sources.jar 
-	 -Durl=file://path/to/local/cloned/repo/public-mvn-repo/releases/ 
+	 mvn deploy:deploy-file \
+	 -DgroupId=com.novoda \
+	 -DartifactId=sexp \
+	 -Dversion=1.0.0-SNAPSHOT \
+	 -Dpackaging=java-source \
+	 -Dfile=path/to/file/jar_name-1.0.0-sources.jar \
+	 -Durl=file://path/to/local/cloned/repo/public-mvn-repo/releases/ \
 	 -DgeneratePom=false
 	</code></pre>
 
@@ -76,12 +76,12 @@ Manually deploy a jar in the repo
 
 	pom example 
 	<pre><code>
-	 mvn deploy:deploy-file 
-	 -DgroupId=com.novoda 
-	 -DartifactId=reporting 
-	 -Dversion=1.1.0 -Dpackaging=pom 
-	 -Dfile=poms/reporting/pom.xml 
-	 -Durl=file:///Users/Peter/github/public-mvn-repo/releases/
+	 mvn deploy:deploy-file \
+	 -DgroupId=com.novoda \
+	 -DartifactId=reporting \
+	 -Dversion=1.1.0 -Dpackaging=pom \
+	 -Dfile=poms/reporting/pom.xml \
+	 -Durl=file:///Users/Peter/github/public-mvn-repo/releases/ \
 	</code></pre>
 	
 	apklib example (Adding pomFile parameter with location of relevant pom is important otherwise deployed pom will be broken due to missing dependencies. Also you will need to release parent pom in order to get apklib working, or you get error with parent not resolved)
