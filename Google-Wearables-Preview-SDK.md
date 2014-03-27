@@ -18,8 +18,6 @@ And here is the repo declaration you need:
 ```groovy
 repositories {
         mavenCentral() // reminder to not replace but add the below
-        maven {
-            url "https://github.com/novoda/public-mvn-repo/raw/master/releases"
-        }
+        maven { url "http://ci.novoda.com/maven/releases/" }
     }
 ```
