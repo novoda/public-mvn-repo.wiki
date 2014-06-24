@@ -97,4 +97,14 @@ Manually deploy a jar in the repo
 	
 	You will also need to release parent pom of the apklib in order for project to resolve dependencies
 
+	pom example 
+	<pre><code>
+	 mvn deploy:deploy-file \
+	 -DgroupId=com.novoda \
+	 -DartifactId=google-cast-companion \
+	 -Dversion=1.1.0 -Dpackaging=aar \
+	 -Dfile=CastCompanionLibrary-android.aar \
+	 -Durl=file:////Users/malmstein/_dev/novoda/public-mvn-repo/releases/
+	</code></pre>
+
 3. push the changes
