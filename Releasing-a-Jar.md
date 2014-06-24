@@ -97,7 +97,7 @@ Manually deploy a jar in the repo
 	
 	You will also need to release parent pom of the apklib in order for project to resolve dependencies
 
-	pom example 
+	aar example 
 	<pre><code>
 	 mvn deploy:deploy-file \
 	 -DgroupId=com.novoda \
