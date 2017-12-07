@@ -1,12 +1,7 @@
-======================================
-Manually download of files
-======================================
+Get the link to the file from Github, for example:
 
-go to the file from github
-change the url bit "blob" to "raw"
-
-example :
-from
 https://github.com/novoda/public-mvn-repo/blob/master/releases/com/novoda/httpservice/core/1.2/core-1.2.jar
-to
+
+Now change "blob" to "raw" in the url, such that the above is now: 
+
 https://github.com/novoda/public-mvn-repo/raw/master/releases/com/novoda/httpservice/core/1.2/core-1.2.jar
