@@ -1,7 +1,4 @@
-======================================
-Releasing a .Jar with Depedencies
-======================================
-
+## Releasing a .jar with Dependencies
 Ensure that your ``/target`` contains the output jar. If it doesn't, run ``mvn clean install``
 
 
@@ -14,21 +11,22 @@ Ensure that your ``/target`` contains the output jar. If it doesn't, run ``mvn c
 	-Dpackaging=jar \
 	-Durl=file:///home/adam/public-mvn-repo/releases/ 
 	
-======================================
-Making local releases 
-======================================
 
-Run this command from the projects target/checkout/ directory:
+## Making local releases 
 
-	mvn clean install deploy:deploy -Plocalrelease  
+Run this command from the projects `target/checkout/directory`:
 
-======================================
-Manually deploy a jar in the repo
-======================================
+```
+mvn clean install deploy:deploy -Plocalrelease  
+```
+
+
+## Manually deploy a jar in the repo
 
 1. clone the public-maven-repo
 2. run the command
 
+```
 	<pre><code>
 	 mvn deploy:deploy-file \
 	 -DgroupId=com.your.group.id \
@@ -83,8 +81,12 @@ Manually deploy a jar in the repo
 	 -Dfile=poms/reporting/pom.xml \
 	 -Durl=file:///Users/Peter/github/public-mvn-repo/releases/ \
 	</code></pre>
-	
-	apklib example (Adding pomFile parameter with location of relevant pom is important otherwise deployed pom will be broken due to missing dependencies. Also you will need to release parent pom in order to get apklib working, or you get error with parent not resolved)
+```	
+
+apklib example (Adding pomFile parameter with location of relevant pom is important otherwise deployed pom will be broken due to missing dependencies. Also you will need to release parent pom in order to get apklib working, or you get error with parent not resolved)
+
+
+```
 	<pre><code>
 	  mvn deploy:deploy-file -Dfile=/Users/Peter/github/ShowcaseView/library/target/showcaseview-library-3.1.apklib 
 	  -DpomFile=/Users/Peter/github/ShowcaseView/library/pom.xml 
@@ -94,9 +96,11 @@ Manually deploy a jar in the repo
 	  -Dpackaging=apklib 
 	  -Durl=file:///Users/Peter/github/public-mvn-repo/releases/
 	</code></pre>
+```
 	
-	You will also need to release parent pom of the apklib in order for project to resolve dependencies
+You will also need to release parent pom of the apklib in order for project to resolve dependencies
 
+```
 	aar example 
 	<pre><code>
 	 mvn deploy:deploy-file \
@@ -106,5 +110,6 @@ Manually deploy a jar in the repo
 	 -Dfile=CastCompanionLibrary-android.aar \
 	 -Durl=file:////Users/malmstein/_dev/novoda/public-mvn-repo/releases/
 	</code></pre>
+```
 
 3. push the changes
