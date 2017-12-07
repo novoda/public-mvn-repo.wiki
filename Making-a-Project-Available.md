@@ -1,6 +1,4 @@
-======================================
-Making releases available to others
-======================================
+## Making releases available to others
 
 The following steps will help you in publishing a new relase of a project onto this repo. 
 
